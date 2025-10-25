@@ -15,7 +15,6 @@ export default function Header({
   author,
   discover_the_rest,
 }: HeaderTypes) {
-
   return (
     <header className="z-10 relative min-h-screen pt-40 lg:pt-32 pb-24 xl:pt-40">
       <div className="absolute w-full h-full bg-black bg-opacity-10 top-0 -z-10 dark:hidden"></div>
@@ -112,7 +111,9 @@ export default function Header({
           transition={{ duration: 0.5, delay: 0.5 }}
         >
           <Link
-            href={"https://fr.fiverr.com/bahoz_dev/create-your-website-or-landing-page-in-web-development?context_referrer=seller_page&ref_ctx_id=1fd9dd31207f4413ab23a641067880cd&pckg_id=1&pos=1&seller_online=true&imp_id=4d30a857-3751-4448-9388-3a6fcb5946f0"}
+            href={
+              "https://fr.fiverr.com/bahoz_dev/create-your-website-or-landing-page-in-web-development?context_referrer=seller_page&ref_ctx_id=1fd9dd31207f4413ab23a641067880cd&pckg_id=1&pos=1&seller_online=true&imp_id=4d30a857-3751-4448-9388-3a6fcb5946f0"
+            }
             target="_blank"
             className="rounded-full bg-[rgb(29,191,115,.5)] h-14 w-14 flex items-center justify-center group overflow-hidden"
           >
