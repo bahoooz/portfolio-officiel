@@ -1,41 +1,23 @@
-// app/components/ThemeSwitcher.tsx
 "use client";
 
-import { useTheme } from "next-themes";
-import { useEffect, useState } from "react";
 import { Moon, Sun } from "@phosphor-icons/react";
+import { useTheme } from "next-themes";
 
-const LoadingIcon = () => {
-  return <div className="loading-icon"></div>;
-};
+const iconClassName = "text-darkBrown dark:text-white";
 
-export function ThemeSwitcher() {
-  const [mounted, setMounted] = useState(false);
+export default function ThemeSwitcher({ label }: { label: string }) {
   const { setTheme, resolvedTheme } = useTheme();
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  if (!mounted) return <LoadingIcon />;
-  if (resolvedTheme === "dark") {
-    return (
-      <Sun
-        weight="fill"
-        className="dark:text-white text-darkBrown cursor-pointer hover:scale-95 hover:opacity-90 transition-all"
-        size={30}
-        onClick={() => setTheme("light")}
-      />
-    );
-  }
-  if (resolvedTheme === "light") {
-    return (
-      <Moon
-        weight="fill"
-        className="dark:text-white text-darkBrown cursor-pointer hover:scale-95 hover:opacity-90 transition-all"
-        size={32}
-        onClick={() => setTheme("dark")}
-      />
-    );
-  }
+  // Les deux icônes sont rendues et le CSS choisit : pas d'écart d'hydratation.
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+      className="hover:scale-95 hover:opacity-90 transition-all"
+    >
+      <Sun weight="fill" size={30} className={`${iconClassName} hidden dark:block`} />
+      <Moon weight="fill" size={32} className={`${iconClassName} dark:hidden`} />
+    </button>
+  );
 }

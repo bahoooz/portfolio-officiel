@@ -1,90 +1,91 @@
-@import url("https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,100..900;1,100..900&display=swap");
+@import "tailwindcss";
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@custom-variant dark (&:is(.dark *));
 
-:root {
-  color-scheme: light dark;
+@theme {
+  --color-lightYellow: #9291ff;
+  --color-darkYellow: #7366ff;
+  --color-lightBrown: #3938ad;
+  --color-darkBrown: #5e5dde;
+  --color-bgColorLight: #f1eefb;
+  --color-bgColorDark: #170f2d;
+  --color-bgFooterDark: #0f0821;
+  --color-bgFooterLight: #c6c6ff;
 }
 
-* {
-  scroll-behavior: smooth;
+@theme inline {
+  --font-title: var(--font-libre-franklin), sans-serif;
 }
 
-body {
-  overflow-x: hidden;
-}
-
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+@layer base {
+  :root {
+    color-scheme: light dark;
   }
-  .scrollbar-custom::-webkit-scrollbar {
+
+  * {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  /* Tailwind 4 ne met plus le curseur "main" sur les boutons. */
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* Largeur commune des sections de la page d'accueil et du footer */
+@utility section-width {
+  @apply w-[302px] sm:w-[404px] md:w-[431px] lg:w-[845px] xl:w-[976px] 2xl:w-[1128px];
+}
+
+/* Largeur commune des titres des pages portfolio et contact */
+@utility page-title-width {
+  @apply w-[302px] sm:w-[404px] md:w-[431px] lg:w-[845px] xl:w-[1076px] 2xl:w-[1378px];
+}
+
+@utility section-title {
+  @apply text-lightBrown dark:text-lightYellow text-2xl sm:text-3xl md:text-4xl xl:text-[40px]/10 font-bold;
+}
+
+@utility scrollbar-custom {
+  &::-webkit-scrollbar {
     height: 5px;
     background: none;
   }
-  .scrollbar-custom::-webkit-scrollbar-thumb {
-    background: #5e5dde;
+
+  &::-webkit-scrollbar-thumb {
+    background: var(--color-darkBrown);
     border-radius: 5px;
   }
-  .dark .scrollbar-custom::-webkit-scrollbar-thumb {
-    background: #9291ff;
+
+  .dark &::-webkit-scrollbar-thumb {
+    background: var(--color-lightYellow);
   }
 }
 
-/* Custom traits des liens burger menu */
+/* Trait sous les liens du menu burger */
+@utility menu-link {
+  position: relative;
 
-.link::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -4px;
-  width: 30px;
-  height: 3px;
-  transition: 0.3s ease;
-}
-
-.dark .link::after {
-  background-color: #9291ff;
-}
-
-.link::after {
-  background-color: #7366ff;
-}
-
-.link:hover::after {
-  width: 100%;
-}
-
-.loading-icon {
-  border: 2px solid #f3f3f3;
-  border-top: 2px solid #ffeecd;
-  border-radius: 50%;
-  width: 30px;
-  height: 30px;
-  animation: spin 1s linear infinite;
-}
-
-@keyframes spin {
-  0% {
-    transform: rotate(0deg);
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 30px;
+    height: 3px;
+    background-color: var(--color-darkYellow);
+    transition: 0.3s ease;
   }
-  100% {
-    transform: rotate(360deg);
+
+  .dark &::after {
+    background-color: var(--color-lightYellow);
   }
-}
 
-/* BG Positions */
-
-.object-position {
-  object-position: 0 -50px;
-}
-
-shadow-for-text {
-  text-shadow:
-  2px 2px 0 #000,
-  -2px -2px 0 #000,
-  2px -2px 0 #000,
-  -2px 2px 0 #000;
+  &:hover::after {
+    width: 100%;
+  }
 }

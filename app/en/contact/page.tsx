@@ -1,14 +1,9 @@
-import ContactForm from "@/app/components/ContactComponents/ContactForm";
-import ContentContactPage from "@/app/components/ContactComponents/ContentContactPage";
-import { contactPageMetadata } from "@/lib/metadata/en/contactpage";
+import ContactPage from "@/app/components/ContactComponents/ContactPage";
+import { getDictionary } from "@/lib/dictionaries";
+import { createMetadata } from "@/lib/metadata";
 
-export const metadata = contactPageMetadata;
+export const metadata = createMetadata("en", "/contact", getDictionary("en").contact.metadata);
 
-export default function ContactEn() {
-  return (
-    <div className="py-12">
-      <ContentContactPage />
-      <ContactForm />
-    </div>
-  );
+export default function Page() {
+  return <ContactPage locale="en" />;
 }

@@ -1,32 +1,30 @@
-"use client";
-
-import React from "react";
-import { CardAvisClientTypes } from "../types/typesComponents";
-import { Star } from "@phosphor-icons/react";
-import { usePathname } from "next/navigation";
+import { Star } from "@phosphor-icons/react/ssr";
+import type { Review } from "@/data/reviews";
+import type { Locale } from "@/lib/i18n";
 
 export default function CardAvisClient({
-  name,
-  commentary_fr,
-  commentary_en,
-  stars,
-  release_date,
-}: CardAvisClientTypes) {
-  const pathname = usePathname();
-  const isEnglish = pathname.startsWith("/en");
-
+  review: { name, commentary, stars, releaseDate },
+  locale,
+}: {
+  review: Review;
+  locale: Locale;
+}) {
   return (
-    <div className="bg-lightYellow dark:bg-bgFooter w-[250px] xl:w-full p-3 rounded-xl flex flex-col gap-6 h-fit">
+    <li className="bg-lightYellow w-[250px] xl:w-full p-3 rounded-xl flex flex-col gap-6 h-fit">
       <div className="flex gap-3">
-        <div className="w-16 h-16 rounded overflow-hidden bg-black flex items-center justify-center">
-          <span className="text-lightYellow text-3xl font-bold">{name.charAt(0)}</span>
+        <div className="w-16 h-16 rounded-sm overflow-hidden bg-black flex items-center justify-center">
+          <span className="text-lightYellow text-3xl font-bold">
+            {name.charAt(0)}
+          </span>
         </div>
-        <h3 className="max-w-[100px] text-xl text-lightBrown dark:text-lightBrown">{name}</h3>
+        <h3 className="max-w-[100px] text-xl text-lightBrown">{name}</h3>
       </div>
-      <p className="text-sm">&quot;{isEnglish ? commentary_en : commentary_fr}&quot;</p>
+      <p className="text-sm">&quot;{commentary[locale]}&quot;</p>
       <div className="flex items-center justify-between">
-        <p className="text-sm text-lightBrown dark:text-lightYellow">{release_date}</p>
-        <div className="flex gap-1">
+        <p className="text-sm text-lightBrown dark:text-lightYellow">
+          {releaseDate}
+        </p>
+        <div className="flex gap-1" role="img" aria-label={`${stars} / 5`}>
           {Array.from({ length: stars }, (_, index) => (
             <Star
               weight="fill"
@@ -37,6 +35,6 @@ export default function CardAvisClient({
           ))}
         </div>
       </div>
-    </div>
+    </li>
   );
 }

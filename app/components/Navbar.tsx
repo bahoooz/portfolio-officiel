@@ -1,56 +1,47 @@
 "use client";
 
-import React from "react";
-import { ThemeSwitcher } from "./ThemeSwitcher";
 import Link from "next/link";
-import Image from "next/image";
-import BurgerMenu from "./BurgerMenu";
-import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { NavbarTypes } from "./types/typesComponents";
+import type { Dictionary } from "@/lib/dictionaries";
+import { type Locale, localePath } from "@/lib/i18n";
+import BurgerMenu from "./BurgerMenu";
+import LanguageSwitcher from "./LanguageSwitcher";
+import ThemeSwitcher from "./ThemeSwitcher";
 
-export default function Navbar({ get_quote }: NavbarTypes) {
-  const pathname = usePathname();
-  const linkHref = pathname.startsWith("/en")
-    ? pathname.slice(3) || "/"
-    : "/en" + pathname;
-  const flag = pathname.startsWith("/en")
-    ? "/assets/flag_fr.png"
-    : "/assets/flag_en.png";
+export default function Navbar({
+  locale,
+  labels,
+}: {
+  locale: Locale;
+  labels: Dictionary["nav"];
+}) {
   const [isOpen, setIsOpen] = useState(false);
-  const isEnglish = pathname.startsWith("/en");
+  const close = () => setIsOpen(false);
 
   return (
     <nav className="fixed h-14 z-20 top-5 w-full flex justify-between items-center px-10">
       <Link
         className="hidden md:block text-darkBrown dark:text-lightYellow hover:underline"
-        href={isEnglish ? "/en/contact" : "/contact"}
-        onClick={() => setIsOpen(false)}
+        href={localePath(locale, "/contact")}
+        onClick={close}
       >
-        {get_quote}
+        {labels.quote}
       </Link>
       <div className="flex gap-16 justify-between w-full md:w-fit">
         <div className="flex gap-4 items-center">
-          <ThemeSwitcher />
-          <Link href={linkHref} onClick={() => setIsOpen(false)}>
-            <Image
-              src={flag}
-              className="w-8 hover:scale-95 hover:opacity-90 transition-all"
-              alt="langue en"
-              width={512}
-              height={512}
-            />
-          </Link>
+          <ThemeSwitcher label={labels.toggleTheme} />
+          <LanguageSwitcher
+            locale={locale}
+            label={labels.switchLanguage}
+            onClick={close}
+          />
         </div>
         <BurgerMenu
+          locale={locale}
+          labels={labels}
           isOpen={isOpen}
-          setIsOpen={setIsOpen}
-          home_link={isEnglish ? "Home" : "Accueil"}
-          project_galery_link={
-            isEnglish ? "Projects galery" : "Galerie des projets"
-          }
-          findme_link={isEnglish ? "My background" : "Mon parcours"}
-          contact_link={isEnglish ? "Contact me" : "Me contacter"}
+          onToggle={() => setIsOpen(!isOpen)}
+          onClose={close}
         />
       </div>
     </nav>

@@ -1,14 +1,9 @@
-import { parcoursPageMetadata } from "@/lib/metadata/en/backgroundpage";
-import React from "react";
+import ParcoursPage from "@/app/components/ParcoursPage";
+import { getDictionary } from "@/lib/dictionaries";
+import { createMetadata } from "@/lib/metadata";
 
-export const metadata = parcoursPageMetadata;
+export const metadata = createMetadata("en", "/parcours", getDictionary("en").parcours.metadata);
 
-export default function ParcoursEn() {
-  return (
-    <div className="h-screen py-32 flex items-center justify-center">
-      <h1 className="dark:text-lightYellow text-darkBrown leading-8 text-xl px-8">
-        This page is under construction... <br /> Come back in a few times 😎
-      </h1>
-    </div>
-  );
+export default function Page() {
+  return <ParcoursPage locale="en" />;
 }

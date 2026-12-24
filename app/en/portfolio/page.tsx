@@ -1,9 +1,9 @@
-import ContentPortfolioPage from "@/app/components/PortfolioComponents/ContentPortfolioPage";
-import { portfolioPageMetadata } from "@/lib/metadata/en/portfoliopage";
-import React from "react";
+import PortfolioPage from "@/app/components/PortfolioComponents/PortfolioPage";
+import { getDictionary } from "@/lib/dictionaries";
+import { createMetadata } from "@/lib/metadata";
 
-export const metadata = portfolioPageMetadata;
+export const metadata = createMetadata("en", "/portfolio", getDictionary("en").portfolio.metadata);
 
-export default function PortfolioEn() {
-  return <ContentPortfolioPage title="Projects gallery" />;
+export default function Page() {
+  return <PortfolioPage locale="en" />;
 }
