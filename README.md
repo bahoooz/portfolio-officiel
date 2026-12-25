@@ -27,6 +27,16 @@ L'objectif de ce portfolio est de démontrer mes compétences en développement 
 - **UTF France** : Landing page d'une application RH développée durant un stage.
 - **Ecobot** : Concept d'IA fictive pour sensibiliser à l'écologie à travers des médias générés.
 
+## Lancer le projet en local
+
+```bash
+pnpm install
+cp .env.example .env.local # puis remplir les identifiants EmailJS
+pnpm dev
+```
+
+Autres commandes : `pnpm build`, `pnpm lint`, `pnpm typecheck`.
+
 ## Déploiement
 
 Ce portfolio est déployé sur [Vercel](https://vercel.com), une plateforme de premier choix pour les applications Next.js, garantissant un temps de chargement rapide et des performances optimales.
